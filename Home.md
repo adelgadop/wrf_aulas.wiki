@@ -13,12 +13,12 @@ Welcome to the wrf_aulas wiki!
 ./geogrid.exe
 ```
 
-# Ungrib
+## Ungrib
 ```
 ./ungrib.exe
 ```
 
-# Metgrid
+## Metgrid
 ```
 ./metgrid.exe
 ```

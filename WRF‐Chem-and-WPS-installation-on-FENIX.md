@@ -21,7 +21,6 @@ export PATH=$KPP_HOME/bin:$PATH
 ulimit -s unlimited 
 
 conda deactivate 
-#module load gcc/13.4.0       # uncomment this after WPS and WRF-Chem installation to use ncview
 ```
 
 Previously, you must create the `~/bashrc.opt-gfortran` by using the `vi` command on the terminal:
@@ -83,3 +82,5 @@ export PATH="$BUILD_LIBS/bin:$PATH"
 ```
 
 To exit and save the file, push `Esc` and `:wq`.
+
+# Installation of WRF-Chem

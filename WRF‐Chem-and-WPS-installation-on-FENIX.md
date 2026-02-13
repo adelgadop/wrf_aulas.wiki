@@ -83,4 +83,9 @@ export PATH="$BUILD_LIBS/bin:$PATH"
 
 To exit and save the file, push `Esc` and `:wq`.
 
-# Installation of WRF-Chem
+# Installation of WRF-Chem and WPS
+Please locate it in your working directory. Mine is `/scr1/alejandro/`. On the terminal, write this GitHub commands to download WRF version 4.5.2:
+
+```bash
+git clone --branch v4.5.2 https://github.com/wrf-model/WRF.git WRFChem
+``` 

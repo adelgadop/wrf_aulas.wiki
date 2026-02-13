@@ -120,7 +120,7 @@ After that, compile the WRF model by writing the following in the terminal:
 ./compile em_real >& log.compile &
 ```
 
-If you need to see how the WRF installation is going, you can write in the terminal `tail -f log.compile`. About 50 min later, you can check whether your WRF installation was successful by looking for the *.exe files created during compilation. For example, in my case the final successful message about the compilation was as follows:
+If you need to see how the WRF installation is going, you can write in the terminal `tail -f log.compile` (`Ctrl + c` to go out). About 50 min later, you can check whether your WRF installation was successful by looking for the *.exe files created during compilation. For example, in my case the final successful message about the compilation was as follows:
 
 ```bash
 ==========================================================================

@@ -1,1 +1,85 @@
-xxxx
+# Requirements to install WPS and WRF-Chem on Fenix server
+
+Add the following lines to your `.bashrc` and locate your user where the `WRFChem` directory is:
+```bash
+source ~/bashrc.opt-gfortran
+
+# WRF-Chem variables
+export WRF_EM_CORE=1     # WRF-Chem only works with ARW                                                                                       
+export WRF_NMM_CORE=0                                                           
+export WRF_CHEM=1        # to install with chemistry = 1                        
+export WRFIO_NCD_LARGE_FILE_SUPPORT=1                                           
+export WRF_SRC_ROOT_DIR=/scr1/alejandro/WRFChem                                 
+                                                                                
+# with KPP                                                                      
+export KPP_HOME=/scr1/alejandro/WRFChem/chem/KPP/kpp/kpp-2.1                    
+export WRF_KPP=1                # To install with KPP=1                         
+export FLEX=/usr/bin/flex                                                       
+export FLEX_LIB_DIR=/usr/lib/x86_64-linux-gnu/
+export YACC='/usr/bin/yacc -d'
+export PATH=$KPP_HOME/bin:$PATH 
+ulimit -s unlimited 
+
+conda deactivate 
+#module load gcc/13.4.0       # uncomment this after WPS and WRF-Chem installation to use ncview
+```
+
+Previously, you must create the `~/bashrc.opt-gfortran` by using the `vi` command on the terminal:
+
+```bash
+# Endereço das Libs (compiladas com gcc e gfortran)                                                                                           
+                                                                                
+module load gcc/11.4.0                                                          
+export BUILD_LIBS="/opt/wrf_libs/gcc/11.4.0"                                    
+export DIR="$HOME/BLDLIB"                                                       
+                                                                                
+# Export dos compiladores                                                       
+export CC=gcc                                                                   
+export CXX=g++                                                                  
+export F77=gfortran                                                             
+export FC=gfortran                                                              
+export FCFLAGS="-m64 -fallow-argument-mismatch"                                 
+export FFLAGS="-m64 -fallow-argument-mismatch"                                  
+export LDFLAGS=-L$BUILD_LIBS/lib                                                
+export CPPFLAGS=-I$BUILD_LIBS/include                                           
+export LD_LIBRARY_PATH="/usr/local/lib:/usr/lib:/usr/lib64:/usr/lib32:/lib:/lib64:/lib32:$LD_LIBRARY_PATH"
+unset CFLAGS
+                                                                                
+# Netcdf                                                                        
+export NETCDF="$BUILD_LIBS/netcdf"                                              
+export NETCDF_DIR="$NETCDF"                                                     
+export NETCDF_INCDIR="$NETCDF/include"                                          
+export NETCDF_INC="$NETCDF_INCDIR"                                              
+export NETCDF_LIBDIR="$NETCDF/lib"                                                                                                            
+export NETCDF_LIB="$NETCDF_LIBDIR"                                              
+export PATH="$NETCDF/bin:$PATH"                                                 
+export LD_LIBRARY_PATH="$NETCDF_LIBDIR:$NETCDF_INCDIR:$LD_LIBRARY_PATH"         
+                                                                                
+## MPICH                                                                        
+export PATH="$BUILD_LIBS/mpich/bin:$PATH"                                       
+export LD_LIBRARY_PATH="$BUILD_LIBS/mpich/lib:$LD_LIBRARY_PATH"                 
+#export OMP_NUM_THREADS=1                                                       
+unset OMP_NUM_THREADS                                                           
+unset LDFLAGS                                                                   
+                                                                                
+# Livrarias                                                                     
+export JASPERLIB="$BUILD_LIBS/lib"                                                                                                            
+export JASPERINC="$BUILD_LIBS/include"                                          
+export libpng="$BUILD_LIBS/lib"                                                 
+export zlib="$BUILD_LIBS/lib"                                                   
+export LD_LIBRARY_PATH="$JASPERLIB:$libpng:$zlib:$LD_LIBRARY_PATH"              
+                                                                                
+# IOAPI                                                                         
+BASEDIR="$DIR/ioapi-3.2"                                                        
+INSTALL_DIR="$BASEDIR/ioapi" 
+
+export SED=/usr/bin/sed                                                                                                                       
+                                                                                
+ulimit -s unlimited                                                             
+ulimit -v unlimited                                                                                                                                     
+                                                                                
+# Binários                                                                      
+export PATH="$BUILD_LIBS/bin:$PATH"    
+```
+
+To exit and save the file, push `Esc` and `:wq`.

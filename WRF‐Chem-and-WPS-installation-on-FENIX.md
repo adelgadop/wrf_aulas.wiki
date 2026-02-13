@@ -90,7 +90,7 @@ Please go to your working directory. Mine is `/scr1/alejandro/`. On the terminal
 git clone --branch v4.5.2 https://github.com/wrf-model/WRF.git WRFChem
 ```
 
-Unfortunately, the Fenix server only works well with this version, not the latest version 4.7.1. On the terminal, please follow line by line the following Linux commands:
+Unfortunately, the Fenix server only works well with this version, not the latest version 4.7.1. On the terminal, please follow line by line the Linux commands:
 
 ```bash
 cd WRFChem

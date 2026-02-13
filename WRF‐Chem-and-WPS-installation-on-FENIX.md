@@ -21,7 +21,7 @@ export PATH=$KPP_HOME/bin:$PATH
 ulimit -s unlimited 
 
 conda deactivate
-#module load gcc/13.4.0         # Uncomment this line after the WRF-Chem compilation to use ncview
+#module load gcc/13.4.0         # Uncomment this line after the WRF-Chem and WPS compilation to use ncview
 ```
 
 Previously, you must create the `~/bashrc.opt-gfortran` by using the `vi` command on the terminal:

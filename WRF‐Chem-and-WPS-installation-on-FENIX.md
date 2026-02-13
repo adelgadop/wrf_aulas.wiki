@@ -1,6 +1,6 @@
 # Requirements to install WPS and WRF-Chem on Fenix server
 
-Add the following lines to your `.bashrc` and locate your user where the `WRFChem` directory is:
+Add the following lines to your `.bashrc` and locate your user where the `WRFChem` directory will be:
 ```bash
 source ~/bashrc.opt-gfortran
 

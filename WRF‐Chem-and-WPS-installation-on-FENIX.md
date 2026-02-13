@@ -20,7 +20,8 @@ export YACC='/usr/bin/yacc -d'
 export PATH=$KPP_HOME/bin:$PATH 
 ulimit -s unlimited 
 
-conda deactivate 
+conda deactivate
+#module load gcc/13.4.0         # Uncomment this line after the WRF-Chem compilation to use ncview
 ```
 
 Previously, you must create the `~/bashrc.opt-gfortran` by using the `vi` command on the terminal:
@@ -28,8 +29,8 @@ Previously, you must create the `~/bashrc.opt-gfortran` by using the `vi` comman
 ```bash
 # Endereço das Libs (compiladas com gcc e gfortran)                                                                                           
                                                                                 
-module load gcc/13.4.0                                                          
-export BUILD_LIBS="/opt/wrf_libs/gcc/13.4.0"                                    
+module load gcc/11.4.0                                                          
+export BUILD_LIBS="/opt/wrf_libs/gcc/11.4.0"                                    
 export DIR="$HOME/BLDLIB"                                                       
                                                                                 
 # Export dos compiladores                                                       
@@ -124,15 +125,15 @@ If you need to see how the WRF installation is going, you can write in the termi
 
 ```bash
 ==========================================================================
-build started:   Fri Nov 21 15:29:14 UTC 2025
-build completed: Fri Nov 21 16:45:33 UTC 2025
+build started:   Fri Feb 13 10:30:29 PM UTC 2026
+build completed: Fri Feb 13 11:48:44 PM UTC 2026
  
 --->                  Executables successfully built                  <---
  
--rwxrwxr-x 1 alejandro alejandro 71982680 Nov 21 16:45 main/ndown.exe
--rwxrwxr-x 1 alejandro alejandro 72105800 Nov 21 16:45 main/real.exe
--rwxrwxr-x 1 alejandro alejandro 71022128 Nov 21 16:45 main/tc.exe
--rwxrwxr-x 1 alejandro alejandro 94112680 Nov 21 16:40 main/wrf.exe
+-rwxrwxr-x 1 alejandro alejandro 71982680 Feb 13 23:48 main/ndown.exe
+-rwxrwxr-x 1 alejandro alejandro 72105800 Feb 13 23:48 main/real.exe
+-rwxrwxr-x 1 alejandro alejandro 71022128 Feb 13 23:48 main/tc.exe
+-rwxrwxr-x 1 alejandro alejandro 94112680 Feb 13 23:43 main/wrf.exe
  
 ==========================================================================
 ```

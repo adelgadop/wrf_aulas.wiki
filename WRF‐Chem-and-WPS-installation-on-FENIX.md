@@ -150,4 +150,4 @@ export WRF_DIR=/scr1/alejandro/WRFChem     # this is the path where the WRFChem 
 ./compile
 ```
 
-Similarly, with the WRF compilation, check whether the *.exe programs were compiled and whether `geogrid.exe`, `ungrib.exe`, and `metgrid.exe` exist.
+Similarly, with the WRF compilation, check whether the *.exe programs were compiled by looking for `geogrid.exe`, `ungrib.exe`, and `metgrid.exe`.

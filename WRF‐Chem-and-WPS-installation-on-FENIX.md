@@ -147,7 +147,7 @@ Go to your working directory, mine is `scr1/alejandro` in the Fenix server, and 
 git clone --branch v4.5 https://github.com/wrf-model/WPS.git WPS
 cd WPS
 export WRF_DIR=/scr1/alejandro/WRFChem     # this is the path where the WRFChem directory is located, installed as shown in the previous section.
-./configure
+./configure      # select option 3 -> Linux x86_64, gfortran (dmpar)
 ./compile
 ```
 

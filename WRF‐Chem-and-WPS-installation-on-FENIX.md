@@ -83,7 +83,7 @@ export PATH="$BUILD_LIBS/bin:$PATH"
 
 To exit and save the file, push `Esc` and `:wq`.
 
-# Installation of WRF-Chem and WPS
+# Installation of WRF-Chem
 Please locate it in your working directory. Mine is `/scr1/alejandro/`. On the terminal, write this GitHub command to download WRF version 4.5.2:
 
 ```bash
@@ -120,7 +120,7 @@ After that, compile the WRF model by writing the following in the terminal:
 ./compile em_real >& log.compile &
 ```
 
-If you need to see how the WRF installation is going, you can write in the terminal `tail -f log.compile` (`Ctrl + c` to go out). About 50 min later, you can check whether your WRF installation was successful by looking for the *.exe files created during compilation. For example, in my case the final successful message about the compilation was as follows:
+If you need to see how the WRF installation is going, you can write in the terminal `tail -f log.compile` (`Ctrl + c` to go out). About 50 min later, you can check whether your WRF installation was successful by looking for the *.exe files created during compilation. For example, in my case, the final successful message about the compilation was as follows:
 
 ```bash
 ==========================================================================
@@ -137,4 +137,17 @@ build completed: Fri Nov 21 16:45:33 UTC 2025
 ==========================================================================
 ```
 
+If something went wrong, check the `log.compile` by using `vi` in the terminal. To restart the compilation, please write in the terminal `./clean` and `./clean -a`. With this, try recompiling WRF, repeating the previous steps.
 
+# Compiling the WPS
+Go to your working directory, mine is `scr1/alejandro` in the Fenix server, and write the GitHub command with the following lines in the Terminal:
+
+```bash
+git clone --branch v4.5 https://github.com/wrf-model/WPS.git WPS
+cd WPS
+export WRF_DIR=/scr1/alejandro/WRFChem     # this is the path where the WRFChem directory is located, installed as shown in the previous section.
+./configure
+./compile
+```
+
+Similarly, with the WRF compilation, check whether the *.exe programs were compiled and whether `geogrid.exe`, `ungrib.exe`, and `metgrid.exe` exist.

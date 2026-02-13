@@ -28,8 +28,8 @@ Previously, you must create the `~/bashrc.opt-gfortran` by using the `vi` comman
 ```bash
 # Endereço das Libs (compiladas com gcc e gfortran)                                                                                           
                                                                                 
-module load gcc/11.4.0                                                          
-export BUILD_LIBS="/opt/wrf_libs/gcc/11.4.0"                                    
+module load gcc/13.4.0                                                          
+export BUILD_LIBS="/opt/wrf_libs/gcc/13.4.0"                                    
 export DIR="$HOME/BLDLIB"                                                       
                                                                                 
 # Export dos compiladores                                                       

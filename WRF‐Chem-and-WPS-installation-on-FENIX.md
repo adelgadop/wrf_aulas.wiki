@@ -84,8 +84,57 @@ export PATH="$BUILD_LIBS/bin:$PATH"
 To exit and save the file, push `Esc` and `:wq`.
 
 # Installation of WRF-Chem and WPS
-Please locate it in your working directory. Mine is `/scr1/alejandro/`. On the terminal, write this GitHub commands to download WRF version 4.5.2:
+Please locate it in your working directory. Mine is `/scr1/alejandro/`. On the terminal, write this GitHub command to download WRF version 4.5.2:
 
 ```bash
 git clone --branch v4.5.2 https://github.com/wrf-model/WRF.git WRFChem
-``` 
+```
+
+Unfortunately, the Fenix server only works well with this version, not the latest version 4.7.1. On the terminal, please follow line by line the following Linux commands:
+
+```bash
+cd WRFChem
+./configure
+```
+Select 34 (dmpar) for GNU (gfortran/gcc), compile for basic=1. If a warning is reported something like this:
+
+```
+************************** W A R N I N G ************************************
+ 
+The moving nest option is not available due to missing rpc/types.h file.
+Copy landread.c.dist to landread.c in share directory to bypass compile error.
+ 
+*****************************************************************************
+*****************************************************************************
+This build of WRF will use NETCDF4 with HDF5 compression
+*****************************************************************************
+```
+Write the following line command on the Terminal:
+
+```bash
+cp share/landread.c.dist share/landread.c
+```
+After that, compile the WRF model by writing the following in the terminal:
+
+```bash
+./compile em_real >& log.compile &
+```
+
+If you need to see how the WRF installation is going, you can write in the terminal `tail -f log.compile`. About 50 min later, you can check whether your WRF installation was successful by looking for the *.exe files created during compilation. For example, in my case the final successful message about the compilation was as follows:
+
+```bash
+==========================================================================
+build started:   Fri Nov 21 15:29:14 UTC 2025
+build completed: Fri Nov 21 16:45:33 UTC 2025
+ 
+--->                  Executables successfully built                  <---
+ 
+-rwxrwxr-x 1 alejandro alejandro 71982680 Nov 21 16:45 main/ndown.exe
+-rwxrwxr-x 1 alejandro alejandro 72105800 Nov 21 16:45 main/real.exe
+-rwxrwxr-x 1 alejandro alejandro 71022128 Nov 21 16:45 main/tc.exe
+-rwxrwxr-x 1 alejandro alejandro 94112680 Nov 21 16:40 main/wrf.exe
+ 
+==========================================================================
+```
+
+

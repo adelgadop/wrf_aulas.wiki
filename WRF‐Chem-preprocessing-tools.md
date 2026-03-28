@@ -1,3 +1,11 @@
+- **mozbc**: Creates lateral boundary and initial conditions from global chemistry model output
+- **anthro_emiss**: Creates anthropogenic emission files from global emission inventories
+- **epa_anthro_emiss**: Creates anthropogenic emission files from Sparse Matrix Operator Kernel (SMOKE) Modeling System netcdf output
+- **bio_emiss**: Creates biogenic emission input files for use with MEGAN online emissions
+- **fire_emiss**: Creates fire emissions from Fire INventory from NCAR (FINN) input
+- **wesely**: Creates netcdf files needed for calculating dry deposition rates (needed when running WRF-Chem with MOZART schemes)
+- **exo_coldens**: Creates netcdf files containing overhead O2 and O3 column densities (needed when running WRF-Chem with MOZART schemes)
+
 # anthro_emiss
 Steps to install the anthro_emiss in the Fenix server. Previously, verify if your system is set up with `gcc/11.4.0` by writing in the Terminal `module avail`. To set up `gcc/11.4.0`, please write `module load gcc/11.4.0`.
 

@@ -1,3 +1,5 @@
+Please go to https://github.com/NCAR/WRF-Chem-Preprocessing-Tools/tree/main for more detailed information about WRF-Chem preprocessing tools. Here, we describe how we can use it within the FENIX server.
+
 - **mozbc**: Creates lateral boundary and initial conditions from global chemistry model output
 - **anthro_emiss**: Creates anthropogenic emission files from global emission inventories
 - **epa_anthro_emiss**: Creates anthropogenic emission files from Sparse Matrix Operator Kernel (SMOKE) Modeling System netcdf output
@@ -7,7 +9,10 @@
 - **exo_coldens**: Creates netcdf files containing overhead O2 and O3 column densities (needed when running WRF-Chem with MOZART schemes)
 
 # anthro_emiss
-Steps to install the anthro_emiss in the Fenix server. Previously, verify if your system is set up with `gcc/11.4.0` by writing in the Terminal `module avail`. To set up `gcc/11.4.0`, please write `module load gcc/11.4.0`.
+`anthro_emiss` creates WRF-Chem-ready anthropogenic emissions files (wrfchemi__ or wrfchemi_{00z,12z}_) from global emission inventories on a lat/lon basis. Users are strongly advised to consult the README files before compiling and using the code.
+
+## Building `anthro_emiss`
+Here there are some steps to install the `anthro_emiss` in the Fenix server. Previously, verify if your system is set up with `gcc/11.4.0` by writing in the Terminal `module avail`. To set up `gcc/11.4.0`, please write `module load gcc/11.4.0`.
 
 - Untar the `ANTHRO.tar` from `/scr1/alejandro/tars` into your directory called `util`. You can create this directory in the terminal using a command such as `mkdir util`. Once located in this directory, please write `tar xf /scr1/alejandro/tars/ANTHRO.tar`. You will see the ANTHRO directory created, go within `src`.
 - Open the Makefile file by using the `vi` command and adding `FC = gfortran` (line 3) and `-fallow-argument-mismatch -w` (line 19). You need to edit it to obtain something like this:
@@ -65,6 +70,17 @@ cleanup:
 anthro_emis build Ok
 ++++++++++++++++++++
 ```
+
+## About `anthro_emiss`
+The resulting WRF files can be of two types: (a) diurnal and (b) serial.  There are two datasets with file names of the form wrfchemi_00z_d<nn> and wrfchemi_12z_d<nn> for the diurnal case and wrfchemi_d<nn>_<date> for the serial case. The input lat-lon anthropogenic emission files must be netCDF conforming datasets for each species, dimensional space (lon and lat) in degrees, and dimensional time (date and seconds in day). 
+
+Additionally, the input anthropogenic dataset may have the molecular weight of the input species in g/mole as either :
+
+1. a variable with the name molecular_weight
+1. a global attribute with the name molecular_weight
+1. a subcategory variable attribute with the name molecular_weight
+
+There must be a WRF initial condition file per WRF domain. Standard WRF initial condition files are denoted as `wrfinput_d<nn>`. For more details, please read the `README.anthro_emiss` carefully, also available at https://github.com/NCAR/WRF-Chem-Preprocessing-Tools/tree/main/anthro_emiss/src.
 
 # MEGAN biogenic preprocessor
 - Untar the `megan_bio_emiss.tar` from `/scr1/alejandro/tars` into your directory called `util`. Once located in this directory, please write `mkdir -p megan && tar -xvf /scr1/alejandro/tars/megan_bio_emiss.tar -C megan`. You will see the `megan` directory created. Please go within it.

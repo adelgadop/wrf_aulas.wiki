@@ -1,0 +1,60 @@
+# anthro_emiss
+Steps to install the anthro_emiss in the Fenix server. Previously, verify if your system is set up with `gcc/11.4.0` by writing in the Terminal `module avail`. To set up `gcc/11.4.0`, please write `module load gcc/11.4.0`.
+
+- Untar the `ANTHRO.tar` from `/scr1/alejandro/tars` into your directory called `util`. You can create this directory in the terminal using a command such as `mkdir util`. Once located in this directory, please write `tar xf /scr1/alejandro/tars/ANTHRO.tar`. You will see the ANTHRO directory created, go within `src`.
+- Open the Makefile file by using the `vi` command and adding `FC = gfortran` (line 3) and `-fallow-argument-mismatch -w` (line 19). You need to edit it to obtain something like this:
+
+```csh
+.SUFFIXES: .o .f90                                                    
+
+FC     = gfortran     
+F90    = $(FC)     
+LIBS   = -L$(NETCDF_DIR)/lib $(AR_LIBS)     
+INCLUDE_MODULES = -I$(NETCDF_DIR)/include    
+    
+ifeq ($(FC),lf95)    
+  FFLAGS = --g    
+else    
+  FFLAGS = -g    
+endif    
+    
+ifeq ($(FC),pgf90)    
+  FFLAGS += -Mnosave -Ktrap=fp    
+endif    
+    
+ifeq ($(FC),gfortran)    
+  FFLAGS += -ffree-line-length-none -fallow-argument-mismatch -w 
+endif    
+    
+ifeq ($(FC),lf95)    
+  FFLAGS += --nap --chk --pca --nsav --trace --trap --wide    
+endif    
+    
+ifeq ($(FC),ifort)    
+  FFLAGS += -fpe0 -ftrapuv    
+endif    
+    
+EXEC = anthro_emis    
+    
+OBJS = misc_definitions_module.o constants_module.o mo_calendar.o anth
+    
+##dependencies    
+#$(OBJECTS) : makefile    
+    
+${EXEC} :       ${OBJS}     
+        ${F90} -o $@ ${OBJS} ${LIBS}     
+    
+.f90.o:     
+        ${F90} ${FFLAGS} -c ${INCLUDE_MODULES} $<     
+    
+cleanup:     
+        rm -f ${OBJS} *.mod 
+```
+
+- To install, please write in the terminal `./make_anthro`, you will see a final message of successful installation:
+```csh
+++++++++++++++++++++
+anthro_emis build Ok
+++++++++++++++++++++
+```
+
